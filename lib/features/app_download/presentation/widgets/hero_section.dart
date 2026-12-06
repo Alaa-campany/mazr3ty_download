@@ -14,10 +14,7 @@ import 'phone_dashboard_mockup.dart';
 
 /// Above-the-fold Hero section with Arabic headline, Android CTA, and mockup.
 class HeroSection extends StatelessWidget {
-  const HeroSection({
-    super.key,
-    required this.onScrollToDownloadSection,
-  });
+  const HeroSection({super.key, required this.onScrollToDownloadSection});
 
   final VoidCallback onScrollToDownloadSection;
 
@@ -44,9 +41,7 @@ class HeroSection extends StatelessWidget {
         children: [
           const Positioned.fill(
             child: IgnorePointer(
-              child: CustomPaint(
-                painter: _FarmWaterBackdropPainter(),
-              ),
+              child: CustomPaint(painter: _FarmWaterBackdropPainter()),
             ),
           ),
           MaxWidthContainer(
@@ -54,34 +49,33 @@ class HeroSection extends StatelessWidget {
               horizontal: screenWidth >= AppSpacing.tabletBreakpoint ? 32 : 20,
               vertical: isDesktop ? 72 : 44,
             ),
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        flex: 6,
-                        child: _HeroCopyAndCta(
-                          isCentered: false,
+            child:
+                isDesktop
+                    ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 6,
+                          child: _HeroCopyAndCta(
+                            isCentered: false,
+                            onScrollToDownloadSection:
+                                onScrollToDownloadSection,
+                          ),
+                        ),
+                        const SizedBox(width: 48),
+                         const Expanded(flex: 5, child: PhoneDashboardMockup()),
+                      ],
+                    )
+                    : Column(
+                      children: [
+                        _HeroCopyAndCta(
+                          isCentered: true,
                           onScrollToDownloadSection: onScrollToDownloadSection,
                         ),
-                      ),
-                      const SizedBox(width: 48),
-                      const Expanded(
-                        flex: 5,
-                        child: PhoneDashboardMockup(),
-                      ),
-                    ],
-                  )
-                : Column(
-                    children: [
-                      _HeroCopyAndCta(
-                        isCentered: true,
-                        onScrollToDownloadSection: onScrollToDownloadSection,
-                      ),
-                      const SizedBox(height: 44),
-                      const PhoneDashboardMockup(),
-                    ],
-                  ),
+                        const SizedBox(height: 44),
+                        const PhoneDashboardMockup(),
+                      ],
+                    ),
           ),
         ],
       ),
@@ -101,9 +95,10 @@ class _HeroCopyAndCta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.sizeOf(context).width;
-    final titleFontSize = screenWidth >= AppSpacing.desktopBreakpoint
-        ? 42.0
-        : (screenWidth >= AppSpacing.tabletBreakpoint ? 34.0 : 28.0);
+    final titleFontSize =
+        screenWidth >= AppSpacing.desktopBreakpoint
+            ? 42.0
+            : (screenWidth >= AppSpacing.tabletBreakpoint ? 34.0 : 28.0);
 
     return Column(
       crossAxisAlignment:
@@ -161,8 +156,8 @@ class _HeroCopyAndCta extends StatelessWidget {
             AppStrings.heroSubtitle,
             textAlign: isCentered ? TextAlign.center : TextAlign.start,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontSize: screenWidth >= AppSpacing.tabletBreakpoint ? 18 : 16,
-                ),
+              fontSize: screenWidth >= AppSpacing.tabletBreakpoint ? 18 : 16,
+            ),
           ),
         ),
         const SizedBox(height: 30),
@@ -180,17 +175,19 @@ class _HeroCopyAndCta extends StatelessWidget {
               runSpacing: 12,
               children: [
                 PrimaryDownloadButton(
-                  label: isDownloading
-                      ? AppStrings.downloadingCta
-                      : AppStrings.heroDownloadCta,
+                  label:
+                      isDownloading
+                          ? AppStrings.downloadingCta
+                          : AppStrings.heroDownloadCta,
                   icon: Icons.android_rounded,
                   isLoading: isLoading || isDownloading,
-                  onPressed: isLoaded
-                      ? () {
-                          context.read<ReleaseCubit>().downloadLatestApk();
-                          onScrollToDownloadSection();
-                        }
-                      : null,
+                  onPressed:
+                      isLoaded
+                          ? () {
+                            context.read<ReleaseCubit>().downloadLatestApk();
+                            onScrollToDownloadSection();
+                          }
+                          : null,
                 ),
                 if (state is ReleaseLoaded)
                   Container(
@@ -236,9 +233,9 @@ class _HeroCopyAndCta extends StatelessWidget {
               child: Text(
                 AppStrings.heroSafeNote,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],
@@ -254,20 +251,22 @@ class _FarmWaterBackdropPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final ripplePaint = Paint()
-      ..color = AppColors.primary.withValues(alpha: 0.055)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
+    final ripplePaint =
+        Paint()
+          ..color = AppColors.primary.withValues(alpha: 0.055)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5;
 
     final center = Offset(size.width * 0.16, size.height * 0.78);
     for (var i = 1; i <= 4; i++) {
       canvas.drawCircle(center, 64.0 * i, ripplePaint);
     }
 
-    final wavePaint = Paint()
-      ..color = AppColors.waterAccent.withValues(alpha: 0.05)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
+    final wavePaint =
+        Paint()
+          ..color = AppColors.waterAccent.withValues(alpha: 0.05)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2;
 
     final path = Path();
     final baseY = size.height * 0.88;

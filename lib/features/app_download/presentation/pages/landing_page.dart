@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:mazr3ty_download/features/app_download/presentation/widgets/landing_navbar.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../widgets/features_section.dart';
 import '../widgets/hero_section.dart';
 import '../widgets/how_to_install_section.dart';
 import '../widgets/landing_footer.dart';
-import '../widgets/landing_navbar.dart';
 import '../widgets/latest_download_section.dart';
 
 /// Single-page Mazr3ty Android APK download landing page.

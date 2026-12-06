@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 final class AppConfig {
   const AppConfig({
     required this.supabaseUrl,
@@ -54,6 +57,16 @@ final class AppConfig {
       !hasUnsafeSecretKey;
 
   static String _resolveValue(String dartDefineValue, String envKey) {
+    if (kDebugMode) {
+      final trimmedDefine = dartDefineValue.trim();
+      if (trimmedDefine.isNotEmpty) {
+        return trimmedDefine;
+      }
+      if (!dotenv.isInitialized) {
+        return '';
+      }
+      return (dotenv.maybeGet(envKey) ?? '').trim();
+    }
     return dartDefineValue.trim();
   }
 }
