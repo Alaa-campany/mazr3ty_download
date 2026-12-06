@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مزرعتي - تحميل تطبيق إدارة المزارع السمكية والزراعية للأندرويد. تابع مصاريف مزرعتك، وإدارة الأعلاف، وحساباتك اليومية من مكان واحد.">
+  <meta name="theme-color" content="#23834A">
+
+  <!-- iOS / Web App meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="مزرعتي">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- Arabic Typography: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <title>مزرعتي | تحميل تطبيق إدارة المزارع للأندرويد</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    .splash-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E8F5E9 100%);
+      gap: 16px;
+      z-index: 9999;
+      transition: opacity 0.25s ease-out;
+    }
+    .splash-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #C8E6C9;
+      border-top-color: #23834A;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    .splash-label {
+      color: #23834A;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash-loader" class="splash-loader">
+    <div class="splash-spinner"></div>
+    <div class="splash-label">مزرعتي</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('splash-loader');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(function () { loader.remove(); }, 260);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
