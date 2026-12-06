@@ -26,7 +26,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -37,12 +37,10 @@ jobs:
         run: flutter pub get
 
       - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Build Flutter Web
-        env:
-          PROJECT_NAME: ${{ github.event.repository.name }}
-        run: flutter build web --release --base-href "/$PROJECT_NAME/"
+        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
 
       - name: Upload Build Files
         uses: actions/upload-pages-artifact@v4
